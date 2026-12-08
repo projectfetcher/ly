@@ -687,7 +687,8 @@ def _init_tracker():
 
 def load_processed_ids() -> tuple:
     _init_tracker()
-    df = pd.read_csv(PROCESSED_IDS_FILE)
+    df = pd.read_csv(PROCESSED_IDS_FILE, dtype=str, keep_default_na=False)
+    df = df[df["Status"].fillna("").str.split("|", n=1).str[0] == "posted"]
     return (
         set(df["Job ID"].fillna("").astype(str)),
         set(df.get("Job URL", pd.Series()).fillna("").astype(str)),
